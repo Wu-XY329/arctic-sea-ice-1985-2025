@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1985—2025年北极海冰变化图</title>
+  <link rel="stylesheet" href="styles.css?v=20261203-14">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="masthead-copy">
+        <h1>1985—2025年北极海冰变化图</h1>
+        <p class="subtitle">INTERACTIVE ATLAS</p>
+      </div>
+    </div>
+    <nav class="view-tabs" aria-label="地图视角">
+      <button class="view-tab active" data-view="overview" type="button">年际变化</button>
+      <button class="view-tab" data-view="seasonal" type="button">季节变化</button>
+      <button class="view-tab" data-view="age" type="button">冰龄变化</button>
+    </nav>
+    <div class="masthead-meta"><span></span>NSIDC v4</div>
+  </header>
+
+  <main class="app-main">
+    <section class="view active" id="view-overview">
+      <div class="story-head">
+        <p class="kicker">01 / 年际变化</p>
+        <h2>北极海冰范围正在缩小</h2>
+        <p>1985–2025 年每年 9 月的海冰范围。9 月通常对应北极海冰的年度最低值，适合观察年际变化趋势。</p>
+      </div>
+      <div class="layout">
+        <section class="map-panel">
+          <div id="map" aria-label="北极海冰范围地图"></div>
+          <div class="map-zoom-controls" data-map="overview" aria-label="地图缩放">
+            <button type="button" data-zoom="in" title="放大">+</button>
+            <button type="button" data-zoom="out" title="缩小">−</button>
+            <button type="button" data-zoom="reset" title="还原">↺</button>
+          </div>
+          <div class="map-caption">
+            <span class="swatch swatch-ice"></span> 当年 9 月海冰范围
+            <span class="swatch swatch-1985"></span> 1985 年冰缘参考线
+          </div>
+        </section>
+
+        <aside class="side-panel" id="sidePanel">
+          <div class="stats" id="stats">
+            <div class="stat">
+              <span class="stat-label">9 月海冰范围</span>
+              <span class="stat-value" id="statSep">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">较 1985 年变化</span>
+              <span class="stat-value" id="statDelta">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">长期趋势</span>
+              <span class="stat-value" id="statTrend">—</span>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <h2>9 月海冰范围趋势（1985–2025）</h2>
+            <div id="chart" aria-label="9 月海冰范围折线图"></div>
+          </div>
+
+          <p class="note">
+            海冰范围以“百万 km²”计，长期趋势用线性拟合。
+          </p>
+        </aside>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-label">
+          <span>TIME SERIES</span>
+          <strong>1985—2025</strong>
+        </div>
+        <div class="controls">
+          <div class="year-row">
+            <label for="yearRange">年份</label>
+            <output id="yearLabel">1985</output>
+          </div>
+          <input id="yearRange" type="range" min="1985" max="2025" step="1" value="1985">
+          <div class="btn-row">
+            <button id="playBtn" type="button">播放</button>
+            <button id="compareBtn" type="button" class="ghost">对比 1985</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-seasonal">
+      <div class="story-head">
+        <p class="kicker">02 / 季节变化</p>
+        <h2>冬季扩张，夏季退缩</h2>
+        <p>同一年中，海冰通常在 3 月达到年度最大范围，在 9 月退缩到年度最小范围。这里选取五个代表年份，逐月观察季节节律与长期差异。</p>
+        <p class="insight" id="seasonalInsight">—</p>
+      </div>
+
+      <div class="seasonal-layout">
+        <section class="map-panel seasonal-map-panel">
+          <div id="seasonalMap" aria-label="季节变化海冰范围地图"></div>
+          <div class="map-zoom-controls" data-map="seasonal" aria-label="地图缩放">
+            <button type="button" data-zoom="in" title="放大">+</button>
+            <button type="button" data-zoom="out" title="缩小">−</button>
+            <button type="button" data-zoom="reset" title="还原">↺</button>
+          </div>
+          <div class="map-caption seasonal-caption">
+            <strong id="seasonalDateLabel">1985 年 9 月</strong>
+            <span id="seasonalExtentLabel">—</span>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div class="year-pills" id="seasonYearPills">
+            <button type="button" class="year-pill active" data-year="1985">1985</button>
+            <button type="button" class="year-pill" data-year="1995">1995</button>
+            <button type="button" class="year-pill" data-year="2005">2005</button>
+            <button type="button" class="year-pill" data-year="2015">2015</button>
+            <button type="button" class="year-pill" data-year="2025">2025</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">3 月最大范围</span>
+              <span class="stat-value" id="seasonMax">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">9 月最小范围</span>
+              <span class="stat-value" id="seasonMin">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">季节变化幅度</span>
+              <span class="stat-value" id="seasonAmplitude">—</span>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <h2>五个年份的季节曲线</h2>
+            <div id="seasonChart" aria-label="五个年份的逐月海冰范围折线图"></div>
+            <div class="chart-legend" id="seasonLegend"></div>
+          </div>
+
+          <p class="note">
+            数据为月平均海冰范围。3 月与 9 月通常对应年度最大和最小范围，但具体极值日期会随年份变化。
+          </p>
+        </aside>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-label">
+          <span>SEASONAL CHANGE</span>
+          <strong>1—12 月</strong>
+        </div>
+        <div class="controls">
+          <div class="year-row">
+            <label for="seasonMonth">月份</label>
+            <output id="seasonMonthLabel">9 月</output>
+          </div>
+          <input id="seasonMonth" type="range" min="1" max="12" step="1" value="9">
+          <div class="btn-row">
+            <button id="seasonPlayBtn" type="button">播放全年</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-age">
+      <div class="story-head">
+        <p class="kicker">03 / 冰龄变化</p>
+        <h2>多年冰正在变少</h2>
+        <p>颜色表示 9 月中旬的海冰年龄。冰龄是依据海冰运动与卫星观测推算的估计值，用来观察多年冰是否熬过融化季，不等同于冰厚。</p>
+        <p class="insight" id="ageInsight">—</p>
+      </div>
+
+      <div class="age-layout">
+        <section class="age-map-panel">
+          <div class="age-map-frame">
+            <div id="ageVisual" class="age-map-visual">
+              <img id="ageImage" src="data/age/1985.png" alt="北极海冰年龄地图">
+              <svg id="ageLabels" class="age-labels" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+            </div>
+            <div class="map-zoom-controls" data-map="age" aria-label="地图缩放">
+              <button type="button" data-zoom="in" title="放大">+</button>
+              <button type="button" data-zoom="out" title="缩小">−</button>
+              <button type="button" data-zoom="reset" title="还原">↺</button>
+            </div>
+          </div>
+          <div class="age-legend" aria-label="海冰年龄图例">
+            <div class="age-items">
+              <span class="age-item"><i class="age-pill age-1"></i>1 年冰</span>
+              <span class="age-item"><i class="age-pill age-2"></i>2 年冰</span>
+              <span class="age-item"><i class="age-pill age-3"></i>3 年冰</span>
+              <span class="age-item"><i class="age-pill age-4"></i>4 年冰</span>
+              <span class="age-item"><i class="age-pill age-5"></i>5 年以上</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">代表性日期</span>
+              <span class="stat-value" id="ageDate">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">5 年以上冰占比</span>
+              <span class="stat-value" id="ageOldShare">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">5 年以上冰面积</span>
+              <span class="stat-value" id="ageOldArea">—</span>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <h2>冰龄构成（1985–2025）</h2>
+            <div id="ageChart" aria-label="逐年冰龄构成堆叠图"></div>
+            <div class="chart-legend" id="ageLegend">
+              <span><i style="background:#0b4f9c"></i>1 年冰</span>
+              <span><i style="background:#2384b5"></i>2 年冰</span>
+              <span><i style="background:#64b9b0"></i>3 年冰</span>
+              <span><i style="background:#b7e2df"></i>4 年冰</span>
+              <span><i style="background:#ffffff;border:1px solid #ccd4dd"></i>5 年以上</span>
+            </div>
+          </div>
+
+          <p class="note">
+            每年取 9 月 15 日前后最近的一周，保证各年份处于相近的季节阶段。
+          </p>
+        </aside>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-label">
+          <span>AGE SERIES</span>
+          <strong>1985—2025</strong>
+        </div>
+        <div class="controls">
+          <div class="year-row">
+            <label for="ageRange">年份</label>
+            <output id="ageYearLabel">1985</output>
+          </div>
+          <input id="ageRange" type="range" min="1985" max="2025" step="1" value="1985">
+          <div class="btn-row">
+            <button id="agePlayBtn" type="button">播放年份</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      数据来源：NSIDC Sea Ice Index, Version 4 (G02135)；NSIDC EASE-Grid Sea Ice Age, Version 4 (NSIDC-0611)；Natural Earth 110m 海岸线。
+    </p>
+    <p>投影：海冰范围和冰龄显示统一使用北极极射投影；冰龄原始网格为 EASE-Grid North（EPSG:3408）。作者：吴小炎。</p>
+  </footer>
+
+  <script src="vendor/proj4.js"></script>
+  <script src="app.js?v=20261203-4" defer></script>
+  <script src="app-extra.js?v=20261203-3" defer></script>
+</body>
+</html>
